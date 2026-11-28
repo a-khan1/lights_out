@@ -19,7 +19,7 @@ Between presses the MCU sits in idle sleep and wakes on a pin change from the bu
 - 9 LEDs, each on its own GPIO (PB0 to PB5, PC0 to PC2)
 - 9 buttons in a 3x3 matrix: columns driven on PA1 to PA3, rows read on PA4 to PA6 with internal pull-ups
 - Debug UART transmit pin on PA7 (software UART, 9600 baud)
-- Programmed over UPDI using a jtag2updi programmer
+- Programmed over UPDI using another MCU as a jtag2updi programmer
 
 The KiCad schematic and PCB are in [`hardware/`](hardware/) (`lights_out.kicad_sch`, `lights_out.kicad_pcb`). They were made with KiCad 9.
 
