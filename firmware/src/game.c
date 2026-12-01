@@ -1,14 +1,10 @@
 #include "game.h"
+#include "game_logic.h"
 #include <util/delay.h>
 static uint16_t grid = WINNING_GAME_STATE; 
 
 static inline uint8_t grid_index(uint8_t r, uint8_t c) {
     return (uint8_t)(r * NUM_COLS + c);
-}
-
-static inline void toggle_cell(uint8_t r, uint8_t c) {
-    if (r >= NUM_ROWS || c >= NUM_COLS) return;
-    grid ^= (1u << grid_index(r, c));
 }
 
 static void timer_init(void) {
@@ -24,11 +20,7 @@ static uint16_t random_generate(void) {
 
 
 static void apply_move(uint8_t r, uint8_t c) {
-    toggle_cell(r, c);
-    if (r > 0) toggle_cell(r - 1, c);
-    if (r < (NUM_ROWS - 1)) toggle_cell(r + 1, c);
-    if (c > 0) toggle_cell(r, c - 1);
-    if (c < (NUM_COLS - 1)) toggle_cell(r, c + 1);
+    grid = game_logic_apply_move(grid, r, c, NUM_ROWS, NUM_COLS);
     io_leds_update(grid);
 }
 
