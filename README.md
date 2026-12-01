@@ -16,10 +16,24 @@ Between presses the MCU sits in idle sleep and wakes on a pin change from the bu
 ## Hardware
 
 - MCU: ATtiny1616 at 1 MHz
-- 9 LEDs, each on its own GPIO (PB0 to PB5, PC0 to PC2)
-- 9 buttons in a 3x3 matrix: columns driven on PA1 to PA3, rows read on PA4 to PA6 with internal pull-ups
+- 9 illuminated pushbuttons, each with its own LED. The LEDs are on separate GPIOs (PB0 to PB5, PC0 to PC2) and the switches form a 3x3 matrix: columns driven on PA1 to PA3, rows read on PA4 to PA6 with internal pull-ups
+- Powered by a CR2032 cell through a slide power switch
 - Debug UART transmit pin on PA7 (software UART, 9600 baud)
 - Programmed over UPDI using another MCU as a jtag2updi programmer
+
+### Bill of materials
+
+| Ref | Part | Qty |
+| --- | --- | --- |
+| U1 | ATtiny1616, SOIC-20 | 1 |
+| SW2 to SW10 | 6 mm illuminated pushbutton (LED and switch in one) | 9 |
+| SW1 | Slide switch, power | 1 |
+| BT1 | CR2032 coin cell holder (Keystone 1060) | 1 |
+| R1 to R9 | 3.3 kOhm resistor, 2010 SMD | 9 |
+| R10 | 1 kOhm resistor, 2010 SMD | 1 |
+| C1 | 10 uF radial capacitor | 1 |
+| J1 | 1x3 pin header, programming (UPDI) | 1 |
+| J2 | 1x2 pin header, debug UART | 1 |
 
 The KiCad schematic and PCB are in [`hardware/`](hardware/) (`lights_out.kicad_sch`, `lights_out.kicad_pcb`). They were made with KiCad 9.
 
