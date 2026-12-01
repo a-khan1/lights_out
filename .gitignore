@@ -1,3 +1,4 @@
 firmware/.pio
 firmware/.vscode/*
 
+firmware/tests_host/test_game_logic
