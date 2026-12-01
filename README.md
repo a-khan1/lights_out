@@ -44,7 +44,8 @@ The firmware is C using the Arduino core for megaAVR through PlatformIO.
 | File | Purpose |
 | --- | --- |
 | `src/main.c` | Entry point, runs `game_init()` then loops on `game_update()` |
-| `src/game.c` | Grid state, move logic, scramble, win animation |
+| `src/game.c` | Grid state, scramble, win animation |
+| `include/game_logic.h` | Hardware free move logic, shared by the firmware and the PC tests |
 | `src/io.c` | LED output, debounced button matrix scan, sleep and wake, debug UART |
 | `include/config.h` | Pin assignments and tunable constants |
 
@@ -61,6 +62,16 @@ pio run -t upload
 
 The default environment is `ATtiny1616` and uploads with `jtag2updi`. Change `upload_protocol` and the upload port in `platformio.ini` if you use a different UPDI programmer.
 
+### Tests
+
+The move logic is separate from the hardware code, so it runs on a PC. From the `firmware/` folder:
+
+```
+make -C tests_host
+```
+
+This builds and runs checks for corner, edge and center moves, move order, out of range input and solvability of a scrambled grid. It needs only `gcc` and `make`.
+
 ### Configuration
 
 Gameplay and timing values live in `include/config.h`:
@@ -73,6 +84,6 @@ Gameplay and timing values live in `include/config.h`:
 ## Repository layout
 
 ```
-firmware/   PlatformIO project
+firmware/   PlatformIO project and host side tests (tests_host/)
 hardware/   KiCad schematic, PCB and a photo of the board
 ```
